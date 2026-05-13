@@ -1,0 +1,277 @@
+/* =============================================
+   カスタムプロパティ
+============================================= */
+:root {
+  --bg:              #0d1117;
+  --card-bg:         #161c2b;
+  --panel-bg:        #1c2438;
+  --divider:         rgba(255,255,255,0.07);
+
+  --stall-vacant-bg:     #162d52;
+  --stall-vacant-border: #2563eb;
+  --stall-vacant-text:   #60a5fa;
+
+  --stall-occ-bg:        #181d2b;
+  --stall-occ-border:    rgba(255,255,255,0.06);
+  --stall-occ-text:      #4d5e7a;
+  --stall-occ-text-alert:#ef4444;
+
+  --text-primary:   #e2e8f0;
+  --text-secondary: #6b7280;
+  --text-muted:     #2d3748;
+
+  --accent:         #3b82f6;
+  --font-jp:        'Noto Sans JP', sans-serif;
+  --font-en:        'Inter', sans-serif;
+}
+
+/* =============================================
+   リセット
+============================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-jp);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =============================================
+   ダッシュボード外枠
+============================================= */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* =============================================
+   ヘッダー
+============================================= */
+.dashboard-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(16px, 3vw, 40px);
+  height: clamp(60px, 10vh, 100px);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-accent-bar {
+  width: 5px;
+  height: 48px;
+  background: var(--accent);
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.header-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+
+.header-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: clamp(0.8rem, 1.5vw, 1rem);
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.icon-pin {
+  width: 14px; height: 14px;
+  flex-shrink: 0;
+}
+
+.header-right {
+  text-align: right;
+  font-family: var(--font-en);
+}
+
+.clock {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.date {
+  font-size: clamp(0.8rem, 1.5vw, 1.1rem);
+  color: var(--text-secondary);
+  margin-top: 4px;
+  font-family: var(--font-jp);
+}
+
+.header-divider {
+  flex-shrink: 0;
+  height: 1px;
+  background: var(--divider);
+  margin: 0 16px;
+}
+
+/* =============================================
+   メインコンテナ (単一トイレ)
+============================================= */
+.single-toilet-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 4vh, 40px) clamp(20px, 4vw, 40px);
+}
+
+.status-panel {
+  background: var(--panel-bg);
+  border-radius: 32px;
+  width: 100%;
+  max-width: 800px;
+  padding: clamp(30px, 5vh, 60px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(30px, 6vh, 60px);
+  align-items: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  border: 2px solid transparent;
+  transition: all 0.4s ease;
+}
+
+.status-panel.occupied {
+  background: var(--stall-occ-bg);
+  border-color: rgba(220,38,38,0.2);
+}
+
+/* 利用状況メイン表示 */
+.status-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.status-icon {
+  width: clamp(120px, 20vw, 200px);
+  height: clamp(160px, 25vw, 260px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.4s ease;
+}
+
+.status-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.status-icon.vacant { color: var(--stall-vacant-text); }
+.status-icon.occupied { color: var(--stall-occ-text-alert); }
+
+.status-text {
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  transition: color 0.4s ease;
+}
+
+.status-text.vacant { color: var(--stall-vacant-text); }
+.status-text.occupied { color: var(--stall-occ-text-alert); }
+
+/* 環境情報 */
+.env-info {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  padding-top: clamp(20px, 4vh, 40px);
+  border-top: 1px solid var(--divider);
+}
+
+.env-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.env-label {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.env-value-wrapper {
+  display: flex;
+  align-items: baseline;
+}
+
+.env-value {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 700;
+  font-family: var(--font-en);
+  color: var(--text-primary);
+}
+
+.comfort-value {
+  font-family: var(--font-jp);
+}
+
+.env-unit {
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  color: var(--text-secondary);
+  margin-left: 6px;
+  font-family: var(--font-en);
+}
+
+/* =============================================
+   フッター
+============================================= */
+.dashboard-footer {
+  flex-shrink: 0;
+  height: clamp(40px, 6vh, 50px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 clamp(16px, 3vw, 40px);
+  border-top: 1px solid var(--divider);
+}
+
+.footer-conn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(0.7rem, 1.2vw, 0.9rem);
+  color: var(--text-secondary);
+  font-family: var(--font-en);
+  font-weight: 500;
+}
+
+.conn-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #374151;
+  transition: background 0.3s;
+}
+
+.conn-dot.live {
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  animation: blink 2s infinite;
+}
+
+.conn-dot.err { background: #ef4444; }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}

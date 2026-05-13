@@ -1,0 +1,15 @@
+services:
+  signage:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      PORT: "3000"
+      # 本番ドメインに変える場合は .env に CORS_ORIGIN=https://your-domain を追加
+      CORS_ORIGIN: "${CORS_ORIGIN:-*}"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/state"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

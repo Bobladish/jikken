@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>トイレ利用状況 | 寮内設備モニタリング</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="dashboard">
+
+  <!-- ヘッダー -->
+  <header class="dashboard-header">
+    <div class="header-left">
+      <div class="header-accent-bar"></div>
+      <div>
+        <h1 class="header-title">トイレ利用状況</h1>
+        <p class="header-subtitle">
+          <svg class="icon-pin" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 1.5A4.5 4.5 0 0 1 12.5 6c0 3-4.5 8.5-4.5 8.5S3.5 9 3.5 6A4.5 4.5 0 0 1 8 1.5z"/>
+            <circle cx="8" cy="6" r="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+          寮内設備モニタリング
+        </p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div id="clock" class="clock">--:--</div>
+      <div id="date" class="date">--月--日</div>
+    </div>
+  </header>
+
+  <div class="header-divider"></div>
+
+  <!-- メインコンテンツ -->
+  <main class="single-toilet-container">
+    <div class="status-panel" id="main-panel">
+      <!-- 利用状況 -->
+      <div class="status-main">
+        <div id="door-icon" class="status-icon vacant"></div>
+        <div id="door-text" class="status-text vacant">空室</div>
+      </div>
+
+      <!-- 環境情報 -->
+      <div class="env-info">
+        <div class="env-item">
+          <span class="env-label">温度</span>
+          <div class="env-value-wrapper">
+            <span class="env-value" id="temp-value">--.-</span><span class="env-unit">°C</span>
+          </div>
+        </div>
+        <div class="env-item">
+          <span class="env-label">湿度</span>
+          <div class="env-value-wrapper">
+            <span class="env-value" id="humid-value">--.-</span><span class="env-unit">%</span>
+          </div>
+        </div>
+        <div class="env-item">
+          <span class="env-label">快適度</span>
+          <div class="env-value-wrapper">
+            <span class="env-value comfort-value" id="comfort-value">--</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="dashboard-footer">
+    <div class="footer-conn">
+      <span class="conn-dot" id="conn-dot"></span>
+      <span id="conn-label">接続中...</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
